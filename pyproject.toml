@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "parts-catalog-mapper"
+version = "0.1.0"
+description = "Tkinter app to map supplier files and export updated marina catalog data."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "LicenseRef-Proprietary"
+authors = [
+  { name = "Parts Catalog Mapper Team" }
+]
+dependencies = [
+  "pandas>=2.0",
+  "openpyxl>=3.1",
+  "streamlit>=1.40"
+]
+
+[project.scripts]
+parts-catalog-mapper = "parts_catalog_mapper.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
